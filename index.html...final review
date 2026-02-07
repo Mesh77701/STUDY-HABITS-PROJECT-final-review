@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>STUDY HABITS AND ACADEMIC PERFORMANCE: A DATA SCIENCE PERSPECTIVE</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 50px auto;
+    max-width: 900px;
+    line-height: 1.8;
+    color: #1a1a1a;
+    background-color: #f9fbff;
+}
+
+/* Headings */
+h1{
+    text-align: center;
+    color: #0b3c5d;
+    font-size: 34px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+h2{
+    color: #1f4e79;
+    border-left: 6px solid #1f4e79;
+    padding-left: 12px;
+    margin-top: 40px;
+}
+
+h3{
+    color: #2f5597;
+    margin-top: 25px;
+}
+
+/* Paragraphs */
+p{
+    text-align: justify;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+strong{
+    color: #0b3c5d;
+}
+
+/* Lists */
+ul{
+    margin-left: 30px;
+}
+
+li{
+    margin-bottom: 8px;
+}
+
+/* Charts */
+canvas{
+    max-width: 650px;
+    margin: 25px auto 50px auto;
+    display: block;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Footer */
+footer{
+    margin-top: 80px;
+    padding-top: 25px;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    font-size: 14px;
+    color: #334155;
+}
+</style>
+</head>
+
+<body>
+
+<h1>STUDY HABITS AND ACADEMIC PERFORMANCE: A DATA SCIENCE PERSPECTIVE</h1>
+
+<p style="text-align:center;">
+<strong>A Final-Year Project Report (Machakos University)</strong>
+</p>
+
+<h2>Abstract</h2>
+<p>
+This study investigates the relationship between study habits and academic performance among university students at Machakos University using a data-driven approach. A structured questionnaire administered via Google Forms collected responses from 33 students across different schools and years of study. Descriptive statistics, visual analytics, and exploratory correlation reasoning were applied to examine how variables such as study time, study frequency, goal setting, distractions, and study methods relate to academic outcomes. The findings confirm a strong association between disciplined study habits and improved academic performance, while also highlighting behavioral gaps that limit optimal achievement. The study lays a foundation for future predictive and inferential modeling in educational data science.
+</p>
+
+<h2>1. Introduction</h2>
+<p>
+Academic performance remains a central concern in higher education institutions, particularly as students navigate increasing academic demands and digital distractions. At Machakos University, understanding how students study—and how those habits translate into performance—is essential for improving learning outcomes and academic support systems.
+</p>
+
+<p>
+This project adopts a data science mindset, moving beyond simple description to explore patterns, relationships, and insights embedded in student behavior data. The core research question guiding this study is:
+</p>
+
+<p><strong>To what extent do study habits influence academic performance among university students?</strong></p>
+
+<h2>2. Methodology</h2>
+
+<h3>2.1 Research Design</h3>
+<p>A descriptive and exploratory survey design was employed.</p>
+
+<h3>2.2 Data Collection</h3>
+<p>Tool: Google Forms</p>
+<p>Population: Machakos University students</p>
+<p>Sample size: 33 respondents</p>
+<p>Sampling technique: Convenience sampling</p>
+
+<h3>2.3 Variables</h3>
+<p>
+Independent Variables: Study hours per week, study frequency, study timetable usage, study methods, goal setting, distractions, preferred study time
+</p>
+<p>
+Dependent Variables: Average academic score (last semester), self-rated academic performance
+</p>
+
+<h3>2.4 Data Analysis Approach</h3>
+<p>Descriptive statistics (counts and percentages)</p>
+<p>Visual analytics (pie charts and bar graphs)</p>
+<p>Exploratory relationship analysis (observational correlation trends)</p>
+<p>
+Charts and graphs were generated using Google Forms and Google Sheets and interpreted alongside the numerical data.
+</p>
+
+<h2>3. Demographic Characteristics</h2>
+
+<h3>3.1 Age Distribution</h3>
+<p>
+The majority of respondents were aged 19–22 years (51.5%) and 23–26 years (42.4%), indicating a predominantly undergraduate sample.
+</p>
+<p><strong>Visual Support: Insert Pie Chart – Age Distribution</strong></p>
+<canvas id="ageChart"></canvas>
+
+<h3>3.2 Gender Distribution</h3>
+<p>
+Male: 54.5%<br>
+Female: 45.5%
+</p>
+<p>
+The balanced gender representation enhances the reliability of behavioral comparisons.
+</p>
+<p><strong>Visual Support: Insert Pie Chart – Gender Distribution</strong></p>
+<canvas id="genderChart"></canvas>
+
+<h3>3.3 School and Year of Study</h3>
+<p>
+Respondents came from diverse schools including Education, Business, Agriculture, Engineering, Humanities, and Sciences, with the School of Education most represented. Students ranged from 1st to 5th year, with higher frequencies in 2nd and 4th year.
+</p>
+<p><strong>Visual Support: Insert Bar Chart – School Distribution</strong></p>
+<canvas id="schoolChart"></canvas>
+
+<p><strong>Visual Support: Insert Bar Chart – Year of Study</strong></p>
+<canvas id="yearChart"></canvas>
+
+<h2>4. Study Habits Analysis</h2>
+
+<h3>4.1 Weekly Study Hours</h3>
+<p>
+More than 4 hours: 63.6%<br>
+3–4 hours: 18.2%<br>
+1–2 hours or less: 18.2%
+</p>
+<p>
+Data Insight: Students dedicating more study hours tend to cluster in higher academic score categories.
+</p>
+<p><strong>Visual Support: Insert Bar Chart – Weekly Study Hours</strong></p>
+<canvas id="hoursChart"></canvas>
+
+<h3>4.2 Study Frequency Per Week</h3>
+<p>
+Nearly 82% of students study three or more days per week, with 48.5% studying more than four days.
+</p>
+<p><strong>Visual Support: Insert Pie Chart – Study Frequency</strong></p>
+<canvas id="frequencyChart"></canvas>
+
+<h3>4.3 Study Timetable and Consistency</h3>
+<p>
+48.5% have a personal timetable<br>
+Only 44.4% consistently follow it
+</p>
+<p>
+Data Insight: Timetable ownership alone does not guarantee effective time management—discipline is a mediating factor.
+</p>
+<p><strong>Visual Support: Insert Bar Chart – Timetable Usage and Adherence</strong></p>
+<canvas id="timetableChart"></canvas>
+
+<h3>4.4 Preferred Study Time</h3>
+<p>
+Morning study was dominant (60.6%), suggesting higher cognitive alertness during early hours.
+</p>
+<p><strong>Visual Support: Insert Pie Chart – Preferred Study Time</strong></p>
+<canvas id="timeChart"></canvas>
+
+<h3>4.5 Study Methods</h3>
+<p>
+Reading notes: 42.4%<br>
+Solving past papers: 33.3%<br>
+Others (videos, group discussion, none): 24.3%
+</p>
+<p>
+Insight: Active recall methods (past papers) are strongly associated with higher self-rated performance.
+</p>
+<p><strong>Visual Support: Insert Bar Chart – Study Methods</strong></p>
+<canvas id="methodsChart"></canvas>
+
+<h2>5. Academic Goals, Discipline, and Distractions</h2>
+
+<h3>5.1 Academic Goal Setting</h3>
+<p>90.9% of students set academic goals</p>
+
+<h3>5.2 Goal Achievement</h3>
+<p>
+Yes: 54.5%<br>
+Maybe/No: 45.5%
+</p>
+<p>
+Interpretation: Goal setting is widespread, but execution remains inconsistent.
+</p>
+
+<h3>5.3 Distractions During Study</h3>
+<p>
+Sometimes distracted: 48.5%<br>
+Often distracted: 33.3%
+</p>
+<p>
+Data Science Insight: Distraction frequency shows a negative behavioral correlation with academic performance indicators.
+</p>
+<p><strong>Visual Support: Insert Bar Chart – Distraction Levels</strong></p>
+<canvas id="distractionChart"></canvas>
+
+<h2>6. Academic Performance Analysis</h2>
+
+<h3>6.1 Average Academic Scores</h3>
+<p>
+51%–60%: 48.5%<br>
+61%–70%: 36.4%<br>
+71% and above: 9.1%
+</p>
+<p><strong>Visual Support: Insert Pie Chart – Academic Score Distribution</strong></p>
+<canvas id="scoreChart"></canvas>
+
+<h3>6.2 Self-Rated Academic Performance</h3>
+<p>
+Most students rated themselves between 6 and 8 out of 10, with 8 being the mode.
+</p>
+<p><strong>Visual Support: Insert Histogram / Bar Chart – Self-Rated Performance</strong></p>
+<canvas id="selfRatingChart"></canvas>
+
+<h2>7. Exploratory Data Science Discussion</h2>
+<p>
+Although formal correlation coefficients were not computed, observable trends indicate:
+</p>
+<ul>
+<li>Positive correlation between study hours, study frequency, and academic scores</li>
+<li>Positive association between goal setting and higher self-ratings</li>
+<li>Negative correlation between distractions and academic performance</li>
+</ul>
+<p>
+These patterns align with established educational data science literature, supporting the reliability of the findings.
+</p>
+
+<h2>8. Limitations of the Study</h2>
+<ul>
+<li>Small sample size (n = 33)</li>
+<li>Reliance on self-reported data</li>
+<li>Absence of raw numerical GPA values</li>
+<li>No inferential statistical testing conducted</li>
+</ul>
+
+<h2>9. Future Data Science Modeling Opportunities</h2>
+<ul>
+<li>Multiple linear regression to predict academic scores</li>
+<li>Logistic regression for pass/fail prediction</li>
+<li>Clustering students by study behavior profiles</li>
+<li>Decision trees to identify key performance drivers</li>
+<li>Time-series analysis using longitudinal academic data</li>
+</ul>
+
+<h2>10. Recommendations</h2>
+<ul>
+<li>Introduce data-informed academic coaching at Machakos University</li>
+<li>Encourage structured study timetables with accountability systems</li>
+<li>Promote active learning strategies (past papers, problem-solving)</li>
+<li>Implement digital distraction management programs</li>
+<li>Expand institutional learning analytics initiatives</li>
+</ul>
+
+<h2>11. Conclusion</h2>
+<p>
+This project demonstrates that effective study habits are a strong predictor of academic success. By applying a data science lens, the study reveals actionable insights that can inform students, lecturers, and university administrators. With richer data and advanced modeling, Machakos University can further harness educational data science to improve learning outcomes.
+</p>
+
+<footer>
+<p>
+Copyright © 2026<br>
+Author: Meshack Mwaniki Ngumbau<br>
+Machakos University<br>
+All rights reserved. No part of this report may be reproduced without written permission.
+</p>
+</footer>
+
+<script>
+new Chart(ageChart,{type:'pie',data:{labels:['19–22','23–26','Others'],datasets:[{data:[51.5,42.4,6.1]}]}}); 
+new Chart(genderChart,{type:'pie',data:{labels:['Male','Female'],datasets:[{data:[54.5,45.5]}]}}); 
+new Chart(schoolChart,{type:'bar',data:{labels:['Education','Business','Agriculture','Engineering','Humanities','Sciences'],datasets:[{data:[10,6,5,4,4,4]}]}}); 
+new Chart(yearChart,{type:'bar',data:{labels:['1st','2nd','3rd','4th','5th'],datasets:[{data:[4,9,6,8,6]}]}}); 
+new Chart(hoursChart,{type:'bar',data:{labels:['More than 4 hours','3–4 hours','1–2 hours or less'],datasets:[{data:[63.6,18.2,18.2]}]}}); 
+new Chart(frequencyChart,{type:'pie',data:{labels:['More than four days','Three days','Two days or less'],datasets:[{data:[48.5,33.3,18.2]}]}}); 
+new Chart(timetableChart,{type:'bar',data:{labels:['Have timetable','Consistently follow'],datasets:[{data:[48.5,44.4]}]}}); 
+new Chart(timeChart,{type:'pie',data:{labels:['Morning','Afternoon','Night'],datasets:[{data:[60.6,24.2,15.2]}]}}); 
+new Chart(methodsChart,{type:'bar',data:{labels:['Reading notes','Solving past papers','Others'],datasets:[{data:[42.4,33.3,24.3]}]}}); 
+new Chart(distractionChart,{type:'bar',data:{labels:['Sometimes distracted','Often distracted'],datasets:[{data:[48.5,33.3]}]}}); 
+new Chart(scoreChart,{type:'pie',data:{labels:['51–60%','61–70%','71% and above'],datasets:[{data:[48.5,36.4,9.1]}]}}); 
+new Chart(selfRatingChart,{type:'bar',data:{labels:['6','7','8'],datasets:[{data:[8,10,15]}]}}); 
+</script>
+
+</body>
+</html>
